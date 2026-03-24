@@ -11,7 +11,7 @@ import {
 import Link from "next/link";
 
 export default async function DualOverlapPage() {
-  const supabase = createServerClient();
+  const supabase = await createServerClient();
 
   // Get MSFT confirmed matches
   const { data: msftMatches } = await supabase
@@ -27,10 +27,10 @@ export default async function DualOverlapPage() {
     .eq("cloud_partner", "aws")
     .in("status", ["auto_confirmed", "confirmed"]);
 
-  const msftOppIds = new Set((msftMatches ?? []).map((m) => m.opportunity_id));
+  const msftOppIds = new Set((msftMatches ?? []).map((m: { opportunity_id: string }) => m.opportunity_id));
   const dualOppIds = (awsMatches ?? [])
-    .map((m) => m.opportunity_id)
-    .filter((id) => msftOppIds.has(id));
+    .map((m: { opportunity_id: string }) => m.opportunity_id)
+    .filter((id: string) => msftOppIds.has(id));
 
   let opportunities: any[] = [];
 

@@ -11,7 +11,7 @@ import {
 import Link from "next/link";
 
 export default async function MsftOverlapPage() {
-  const supabase = createServerClient();
+  const supabase = await createServerClient();
 
   const { data: matches } = await supabase
     .from("account_matches")

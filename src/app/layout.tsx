@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/nav";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-});
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Cloud Connect Tool",
@@ -19,7 +15,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`}>
+    <html lang="en" className="h-full antialiased">
       <body className="flex h-full bg-background font-sans text-foreground">
         <Nav />
         <main className="flex-1 overflow-y-auto">

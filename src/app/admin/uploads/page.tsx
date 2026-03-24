@@ -44,7 +44,7 @@ function formatDate(dateStr: string) {
 }
 
 export default async function UploadHistoryPage() {
-  const supabase = createServerClient();
+  const supabase = await createServerClient();
 
   const { data: batches } = await supabase
     .from("upload_batches")

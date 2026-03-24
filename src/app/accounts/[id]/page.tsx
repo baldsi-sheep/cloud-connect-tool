@@ -20,7 +20,7 @@ interface PageProps {
 
 export default async function AccountDetailPage({ params }: PageProps) {
   const { id } = await params;
-  const supabase = createServerClient();
+  const supabase = await createServerClient();
 
   const { data: opportunity } = await supabase
     .from("opportunities")

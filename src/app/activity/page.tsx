@@ -21,7 +21,7 @@ function formatDate(dateStr: string) {
 }
 
 export default async function ActivityPage() {
-  const supabase = createServerClient();
+  const supabase = await createServerClient();
 
   const { data: activities } = await supabase
     .from("email_activity")
